@@ -26,7 +26,37 @@ body {
     font-family: "Segoe UI", Arial, sans-serif;
     overflow: hidden;
 }
+.happy-img {
+    display: block;
+    width: clamp(220px, 32vw, 420px);
+    max-width: 80%;
+    height: auto;
+    margin: 35px auto 0;
+    transform-origin: center bottom;
+    animation: happy-tween 0.72s ease-in-out infinite;
+    will-change: transform;
+}
 
+@keyframes happy-tween {
+    0%, 100% {
+        transform: translateY(0) scale(1, 1);
+    }
+    12% {
+        transform: translateY(0) scale(1.18, 0.72);
+    }
+    28% {
+        transform: translateY(-58px) scale(0.88, 1.18);
+    }
+    43% {
+        transform: translateY(-66px) scale(1, 1);
+    }
+    62% {
+        transform: translateY(0) scale(1.2, 0.68);
+    }
+    76% {
+        transform: translateY(0) scale(0.94, 1.08);
+    }
+}
 .slide {
     display: none;
     width: 100%;
@@ -745,7 +775,7 @@ a:hover {
     <h2 class="accent">شكراً لكم</h2>
     <p>Thank you for exploring Lebanon!</p>
     <p style="margin-top:25px;color:#888;">Lebanon 🇱🇧 · A country of history, culture, and diversity.</p>
-<img src="happy.webp">
+<img class="happy-img" src="happy.webp" alt="Happy">
 </section>
 
 <div class="navigation">
