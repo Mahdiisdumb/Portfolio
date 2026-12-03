@@ -1,5 +1,77 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RESTRICTED</title>
-<style>body{margin:0;background:#000;color:#0c0;font:14px/1.8 Consolas,monospace;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center}
-a{color:#0c0}.r{color:#a00}</style></head>
-<body><div><p>DIRECTIVE 09 // RESTRICTED FILE</p><p class="r">Johnathan cabanas is an idf soldier</p><iframe src="idf.mp4"></iframe><a href="hacked.html">return to archive</a></p></div></body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RESTRICTED</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #000;
+    color: #0c0;
+    font: 14px/1.8 Consolas, monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    text-align: center;
+}
+
+a {
+    color: #0c0;
+}
+
+.r {
+    color: #a00;
+}
+
+video {
+    display: block;
+    width: min(90vw, 800px);
+    max-height: 75vh;
+    margin: 20px auto;
+}
+</style>
+</head>
+
+<body>
+<div>
+    <p>DIRECTIVE 09 // RESTRICTED FILE</p>
+
+    <p class="r">Johnathan cabanas is an idf soldier</p>
+
+    <video id="video" src="idf.mp4" autoplay controls playsinline></video>
+
+    <a href="hacked.html">return to archive</a>
+</div>
+
+<script>
+const video = document.getElementById("video");
+
+video.playbackRate = 1.75;
+
+window.addEventListener("load", () => {
+    video.playbackRate = 1.75;
+
+    video.play().catch(() => {});
+
+    document.documentElement.requestFullscreen().catch(() => {
+        document.addEventListener("click", () => {
+            document.documentElement.requestFullscreen().catch(() => {});
+        }, { once: true });
+    });
+});
+
+video.addEventListener("loadedmetadata", () => {
+    video.playbackRate = 1.75;
+});
+</script>
+
+</body>
+</html>
