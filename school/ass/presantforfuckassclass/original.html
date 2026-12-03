@@ -1,0 +1,805 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lebanon | Multicultural Presentation</title>
+<style>
+:root {
+    --red: #ed1c24;
+    --green: #087b43;
+    --dark: #171717;
+    --white: #fff;
+    --muted: #b8b8b8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #101010;
+    color: white;
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow: hidden;
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    min-height: 500px;
+    padding: 65px 10%;
+    position: relative;
+    overflow-y: auto;
+    background:
+        radial-gradient(ellipse at 90% 10%, #ed1c2422, transparent 45%),
+        linear-gradient(135deg, #171717, #101010);
+    animation: appear .35s ease;
+}
+
+.slide.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-number {
+    position: absolute;
+    top: 28px;
+    right: 40px;
+    color: #888;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: clamp(48px, 8vw, 100px);
+    line-height: 1.05;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: clamp(32px, 5vw, 58px);
+    margin-bottom: 30px;
+}
+
+h3 {
+    color: #ff6268;
+    margin-bottom: 10px;
+    font-size: 21px;
+}
+
+p {
+    font-size: clamp(16px, 2vw, 20px);
+    color: #ddd;
+    line-height: 1.8;
+    max-width: 850px;
+}
+
+ul {
+    padding-left: 25px;
+    color: #ddd;
+    line-height: 2;
+    font-size: 18px;
+}
+
+li::marker {
+    color: var(--red);
+}
+
+.accent {
+    color: var(--red);
+}
+
+.green {
+    color: #38b879;
+}
+
+.eyebrow {
+    color: #ff6268;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.flag {
+    width: 230px;
+    height: 145px;
+    background: linear-gradient(
+        to bottom,
+        #ed1c24 0 25%,
+        white 25% 75%,
+        #ed1c24 75% 100%
+    );
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 30px 0;
+    box-shadow: 0 10px 40px #0008;
+}
+
+.flag img {
+    width: 65px;
+    height: 90px;
+    object-fit: contain;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.card {
+    background: #ffffff0b;
+    border: 1px solid #ffffff19;
+    border-radius: 13px;
+    padding: 22px;
+    transition: .2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--red);
+    background: #ffffff12;
+}
+
+.card h3 {
+    font-size: 19px;
+}
+
+.card p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+a {
+    color: #ff777c;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.link {
+    display: inline-block;
+    background: #ed1c2422;
+    border: 1px solid #ed1c2477;
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.quote {
+    border-left: 4px solid var(--red);
+    padding: 15px 25px;
+    margin-top: 25px;
+    background: #ffffff08;
+    font-size: 20px;
+    color: #ddd;
+    max-width: 750px;
+}
+
+.cedar {
+    color: #38b879;
+    font-size: 65px;
+}
+
+.navigation {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 72px;
+    background: #111e;
+    backdrop-filter: blur(15px);
+    border-top: 1px solid #ffffff15;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    z-index: 10;
+}
+
+.navigation button {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.navigation button:hover {
+    background: #c9151d;
+}
+
+.navigation button:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+#counter {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0%;
+    background: var(--red);
+    z-index: 20;
+    transition: width .3s;
+}
+
+.end {
+    text-align: center;
+    align-items: center;
+}
+
+.end h1 {
+    font-size: clamp(65px, 12vw, 130px);
+}
+
+.end p {
+    text-align: center;
+}
+
+@media(max-width: 600px) {
+    .slide {
+        padding: 65px 25px 100px;
+    }
+
+    .slide-number {
+        right: 20px;
+    }
+
+    .navigation {
+        padding: 0 12px;
+    }
+
+    .navigation button {
+        padding: 10px 13px;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- COVER -->
+<section class="slide active">
+    <span class="eyebrow">Multicultural Presentation</span>
+    <h1>Discover<br><span class="accent">Lebanon.</span></h1>
+    <p>A journey through the culture, traditions, geography, music, and history of the Lebanese Republic.</p>
+
+    <div class="flag">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Cedar_of_Lebanon.svg/200px-Cedar_of_Lebanon.svg.png" alt="Lebanese cedar">
+    </div>
+
+    <p><strong>Por:</strong> Mahdi</p>
+    <span class="slide-number">COVER</span>
+</section>
+
+<!-- 1 LANGUAGE -->
+<section class="slide">
+    <span class="slide-number">01 / 14</span>
+    <span class="eyebrow">Language Spoken</span>
+    <h2>What languages do people speak?</h2>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>Arabic</h3>
+            <p>Arabic is Lebanon's official language. Lebanese Arabic is the everyday spoken dialect.</p>
+        </div>
+        <div class="card">
+            <h3>French</h3>
+            <p>French is widely used in education, business, and everyday conversation.</p>
+        </div>
+        <div class="card">
+            <h3>English</h3>
+            <p>English is commonly spoken, especially among younger generations.</p>
+        </div>
+        <div class="card">
+            <h3>Armenian</h3>
+            <p>Armenian is spoken within Lebanon's Armenian communities.</p>
+        </div>
+    </div>
+
+    <div class="quote">
+        Lebanon is a multilingual country where people may switch between Arabic, French, and English in the same conversation!
+    </div>
+</section>
+
+<!-- 2 CONTINENT -->
+<section class="slide">
+    <span class="slide-number">02 / 14</span>
+    <span class="eyebrow">Geography</span>
+    <h2>What continent is Lebanon in?</h2>
+
+    <h1 class="accent">Asia.</h1>
+
+    <p>Lebanon is located in Western Asia, in a region known as the Middle East. It lies along the eastern coast of the Mediterranean Sea.</p>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>Capital</h3>
+            <p>Beirut</p>
+        </div>
+        <div class="card">
+            <h3>Neighboring countries</h3>
+            <p>Syria and Israel.</p>
+        </div>
+        <div class="card">
+            <h3>Area</h3>
+            <p>Approximately 10,452 square kilometers.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 3 POPULATION -->
+<section class="slide">
+    <span class="slide-number">03 / 14</span>
+    <span class="eyebrow">Population</span>
+    <h2>How many people live in Lebanon?</h2>
+
+    <h1 class="accent">~5.5M</h1>
+    <p>Lebanon has approximately 5.5 million residents, although population estimates vary depending on the source and year.</p>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>Beirut</h3>
+            <p>The capital and largest urban center of Lebanon.</p>
+        </div>
+        <div class="card">
+            <h3>Tripoli</h3>
+            <p>A major northern coastal city.</p>
+        </div>
+        <div class="card">
+            <h3>Sidon</h3>
+            <p>An ancient coastal city in southern Lebanon.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 4 CLOTHING -->
+<section class="slide">
+    <span class="slide-number">04 / 14</span>
+    <span class="eyebrow">Traditional Clothing</span>
+    <h2>What clothing do people wear?</h2>
+
+    <p>Modern Lebanese people generally wear everyday Western-style clothing. Traditional clothing is also worn during cultural events, celebrations, and special occasions.</p>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>Traditional dresses</h3>
+            <p>Colorful dresses with embroidery and decorative patterns, sometimes inspired by regional folk traditions.</p>
+        </div>
+        <div class="card">
+            <h3>Sherwal</h3>
+            <p>Traditional loose-fitting trousers historically worn by men in parts of the region.</p>
+        </div>
+        <div class="card">
+            <h3>Head coverings</h3>
+            <p>Different scarves and head coverings are worn depending on personal, cultural, and religious traditions.</p>
+        </div>
+        <div class="card">
+            <h3>Modern fashion</h3>
+            <p>Jeans, shirts, dresses, suits, and other contemporary styles are common.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 5 MUSIC -->
+<section class="slide">
+    <span class="slide-number">05 / 14</span>
+    <span class="eyebrow">Music and Entertainment</span>
+    <h2>Lebanese music</h2>
+
+    <p>Lebanese music combines traditional Arabic sounds with modern pop, jazz, and international influences.</p>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>Fairuz</h3>
+            <p>One of the most famous Lebanese singers. Her music is loved throughout the Arab world.</p>
+        </div>
+        <div class="card">
+            <h3>Nancy Ajram</h3>
+            <p>A popular Lebanese singer known for modern Arabic pop music.</p>
+        </div>
+        <div class="card">
+            <h3>Marcel Khalife</h3>
+            <p>A Lebanese composer and oud musician known for blending traditional music with contemporary styles.</p>
+        </div>
+        <div class="card">
+            <h3>Elissa</h3>
+            <p>A well-known Lebanese pop singer with an international audience.</p>
+        </div>
+    </div>
+
+    <h3 style="margin-top:25px;">Musical instruments</h3>
+    <p>Oud, darbuka, mijwiz, qanun, and ney.</p>
+
+    <a class="link" href="https://www.youtube.com/results?search_query=Lebanese+traditional+music+Fairuz" target="_blank">Listen to Lebanese music ↗</a>
+</section>
+
+<!-- 6 CELEBRATIONS -->
+<section class="slide">
+    <span class="slide-number">06 / 14</span>
+    <span class="eyebrow">National Celebrations</span>
+    <h2>Important celebrations</h2>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>November 22</h3>
+            <p><strong>Independence Day.</strong> Celebrates Lebanon's independence from the French Mandate in 1943.</p>
+        </div>
+        <div class="card">
+            <h3>Christmas</h3>
+            <p>Celebrated by Christian communities with church services, decorations, family gatherings, and festive meals.</p>
+        </div>
+        <div class="card">
+            <h3>Eid al-Fitr</h3>
+            <p>A Muslim celebration marking the end of Ramadan.</p>
+        </div>
+        <div class="card">
+            <h3>Eid al-Adha</h3>
+            <p>An important Muslim holiday celebrated with prayer, family gatherings, and charity.</p>
+        </div>
+        <div class="card">
+            <h3>St. Maroun's Day</h3>
+            <p>February 9. An important religious celebration for the Maronite Catholic community.</p>
+        </div>
+        <div class="card">
+            <h3>Ashura</h3>
+            <p>An important day of remembrance for Shia Muslims, commemorating Imam Hussein and the events of Karbala.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 7 SPORTS -->
+<section class="slide">
+    <span class="slide-number">07 / 14</span>
+    <span class="eyebrow">Sports</span>
+    <h2>Popular sports in Lebanon</h2>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>⚽ Football</h3>
+            <p>One of the most widely followed sports in Lebanon, with many local clubs and supporters.</p>
+        </div>
+        <div class="card">
+            <h3>🏀 Basketball</h3>
+            <p>Extremely popular, with a strong domestic league and national team.</p>
+        </div>
+        <div class="card">
+            <h3>🏊 Swimming</h3>
+            <p>Popular because of Lebanon's Mediterranean coastline.</p>
+        </div>
+        <div class="card">
+            <h3>⛷️ Skiing</h3>
+            <p>Lebanon has mountain resorts where people enjoy skiing and snowboarding during winter.</p>
+        </div>
+    </div>
+
+    <a class="link" href="https://www.fiba.basketball/" target="_blank">FIBA Basketball ↗</a>
+    <a class="link" href="https://www.fifa.com/" target="_blank">FIFA Football ↗</a>
+</section>
+
+<!-- 8 RESOURCES -->
+<section class="slide">
+    <span class="slide-number">08 / 14</span>
+    <span class="eyebrow">Natural Resources</span>
+    <h2>What natural resources does Lebanon have?</h2>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>Water</h3>
+            <p>Lebanon has rivers, springs, and groundwater resources.</p>
+        </div>
+        <div class="card">
+            <h3>Limestone</h3>
+            <p>A widely available rock used in construction and building materials.</p>
+        </div>
+        <div class="card">
+            <h3>Iron Ore</h3>
+            <p>One of Lebanon's identified mineral resources.</p>
+        </div>
+        <div class="card">
+            <h3>Salt</h3>
+            <p>Found among Lebanon's natural mineral resources.</p>
+        </div>
+        <div class="card">
+            <h3>Fertile Soil</h3>
+            <p>Supports agriculture, particularly in the Bekaa Valley.</p>
+        </div>
+        <div class="card">
+            <h3>Forests</h3>
+            <p>Provide timber, nuts, medicinal plants, and important habitats.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 9 PLANTS -->
+<section class="slide">
+    <span class="slide-number">09 / 14</span>
+    <span class="eyebrow">Native Plants</span>
+    <h2>Plants found in Lebanon</h2>
+
+    <p>Lebanon has remarkable plant biodiversity because of its mountains, forests, Mediterranean coastline, and different climates.</p>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>Lebanese Cedar</h3>
+            <p>The famous cedar tree is a national symbol and appears on Lebanon's flag.</p>
+        </div>
+        <div class="card">
+            <h3>Oak Trees</h3>
+            <p>Several oak species grow naturally in Lebanese forests.</p>
+        </div>
+        <div class="card">
+            <h3>Olive Trees</h3>
+            <p>Important native and cultivated trees used for olives and olive oil.</p>
+        </div>
+        <div class="card">
+            <h3>Juniper</h3>
+            <p>Evergreen trees and shrubs found in mountainous areas.</p>
+        </div>
+        <div class="card">
+            <h3>Wild Cyclamen</h3>
+            <p>A flowering plant found in the Mediterranean region, including Lebanon.</p>
+        </div>
+        <div class="card">
+            <h3>Laurel</h3>
+            <p>An aromatic evergreen plant found in Mediterranean habitats.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 10 ANIMALS -->
+<section class="slide">
+    <span class="slide-number">10 / 14</span>
+    <span class="eyebrow">Native Animals</span>
+    <h2>Wildlife in Lebanon</h2>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>Striped Hyena</h3>
+            <p>A wild mammal that lives in parts of the Middle East, including Lebanon.</p>
+        </div>
+        <div class="card">
+            <h3>Golden Jackal</h3>
+            <p>A canine species found in different Lebanese habitats.</p>
+        </div>
+        <div class="card">
+            <h3>Red Fox</h3>
+            <p>Found in forests, mountains, and other natural environments.</p>
+        </div>
+        <div class="card">
+            <h3>Wild Boar</h3>
+            <p>A mammal found in wooded and rural areas.</p>
+        </div>
+        <div class="card">
+            <h3>Chukar Partridge</h3>
+            <p>A ground-dwelling bird found in rocky and mountainous habitats.</p>
+        </div>
+        <div class="card">
+            <h3>Golden Eagle</h3>
+            <p>A large bird of prey associated with mountainous landscapes.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 11 RELIGIONS -->
+<section class="slide">
+    <span class="slide-number">11 / 14</span>
+    <span class="eyebrow">Religions</span>
+    <h2>Religious diversity</h2>
+
+    <p>Lebanon is known for its religious diversity. Different religious communities have lived in the country for centuries.</p>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>Islam</h3>
+            <p>Includes Sunni and Shia Muslims, as well as smaller Muslim communities.</p>
+        </div>
+        <div class="card">
+            <h3>Christianity</h3>
+            <p>Includes Maronite Catholics, Greek Orthodox, Melkite Catholics, and other denominations.</p>
+        </div>
+        <div class="card">
+            <h3>Druze</h3>
+            <p>A distinct religious community with a long history in Lebanon.</p>
+        </div>
+        <div class="card">
+            <h3>Other communities</h3>
+            <p>Smaller religious communities, including Jewish, Baha'i, and other groups, are also present.</p>
+        </div>
+    </div>
+
+    <div class="quote">
+        Lebanon officially recognizes 18 religious communities. Its religious diversity is an important part of its national identity.
+    </div>
+</section>
+
+<!-- 12 PEOPLE -->
+<section class="slide">
+    <span class="slide-number">12 / 14</span>
+    <span class="eyebrow">Famous People</span>
+    <h2>Popular Lebanese people</h2>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>Khalil Gibran</h3>
+            <p>Famous Lebanese-American writer, poet, and artist. Author of <i>The Prophet</i>.</p>
+        </div>
+        <div class="card">
+            <h3>Fairuz</h3>
+            <p>One of the most influential singers in Arabic music history.</p>
+        </div>
+        <div class="card">
+            <h3>Nadine Labaki</h3>
+            <p>Lebanese film director and actress known for internationally recognized films.</p>
+        </div>
+        <div class="card">
+            <h3>Elissa</h3>
+            <p>Internationally popular Lebanese singer.</p>
+        </div>
+        <div class="card">
+            <h3>Ziad Rahbani</h3>
+            <p>Lebanese composer, playwright, pianist, and musician.</p>
+        </div>
+        <div class="card">
+            <h3>Georges Khabbaz</h3>
+            <p>Lebanese actor, writer, and theater performer.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 13 EXTRA -->
+<section class="slide">
+    <span class="slide-number">13 / 14</span>
+    <span class="eyebrow">Something Extra</span>
+    <h2>Did you know?</h2>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>The Lebanese Cedar</h3>
+            <p>The cedar tree has been a symbol of Lebanon for centuries and is featured on its national flag.</p>
+        </div>
+        <div class="card">
+            <h3>Ancient History</h3>
+            <p>Lebanon was home to ancient Phoenician city-states, including Tyre, Sidon, and Byblos.</p>
+        </div>
+        <div class="card">
+            <h3>Dabke</h3>
+            <p>A traditional folk dance in which people join hands and perform synchronized steps.</p>
+        </div>
+        <div class="card">
+            <h3>Food</h3>
+            <p>Popular Lebanese foods include tabbouleh, hummus, kibbeh, fattoush, and manakish.</p>
+        </div>
+        <div class="card">
+            <h3>Geography</h3>
+            <p>Lebanon has both Mediterranean beaches and snowy mountain peaks.</p>
+        </div>
+        <div class="card">
+            <h3>Ancient Byblos</h3>
+            <p>Byblos is one of the world's oldest continuously inhabited cities.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 14 NATIONAL ANTHEM -->
+<section class="slide">
+    <span class="slide-number">14 / 14</span>
+    <span class="eyebrow">National Anthem</span>
+    <h2>النشيد الوطني اللبناني</h2>
+
+    <h1 class="accent" style="font-size: clamp(35px,6vw,70px);">Kulluna Lil-Watan</h1>
+
+    <p><strong>English translation:</strong> All of Us, For Our Country!</p>
+
+    <p style="margin-top:20px;">
+        Lebanon's national anthem was adopted in 1927.
+        Its lyrics were written by Rachid Nakhle, and its music was composed by Wadih Sabra.
+    </p>
+
+    <div class="quote">
+        "All of us, for our country, for our glory and our flag!"
+    </div>
+
+    <a class="link" href="https://www.youtube.com/results?search_query=Lebanon+national+anthem+Kulluna+Lil+Watan" target="_blank">Listen to the National Anthem ↗</a>
+</section>
+
+<!-- END -->
+<section class="slide end">
+    <span class="eyebrow">The End</span>
+    <div class="cedar">♣</div>
+    <h1>El Fin.</h1>
+    <h2 class="accent">شكراً لكم</h2>
+    <p>Thank you for exploring Lebanon!</p>
+    <p style="margin-top:25px;color:#888;">Lebanon 🇱🇧 · A country of history, culture, and diversity.</p>
+</section>
+
+<div class="navigation">
+    <button id="prev" onclick="changeSlide(-1)">← Previous</button>
+    <span id="counter">Cover / 16</span>
+    <button id="next" onclick="changeSlide(1)">Next →</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll(".slide");
+let current = 0;
+
+function showSlide(index) {
+    current = Math.max(0, Math.min(index, slides.length - 1));
+
+    slides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === current);
+    });
+
+    document.getElementById("prev").disabled = current === 0;
+    document.getElementById("next").disabled = current === slides.length - 1;
+
+    document.getElementById("counter").textContent =
+        current === 0 ? "Cover / 16" :
+        current === slides.length - 1 ? "El Fin / 16" :
+        `${current} / 14`;
+
+    document.getElementById("progress").style.width =
+        `${((current + 1) / slides.length) * 100}%`;
+}
+
+function changeSlide(direction) {
+    showSlide(current + direction);
+}
+
+document.addEventListener("keydown", event => {
+    if (event.key === "ArrowRight" || event.key === " ") {
+        changeSlide(1);
+    }
+
+    if (event.key === "ArrowLeft") {
+        changeSlide(-1);
+    }
+
+    if (event.key === "Home") {
+        showSlide(0);
+    }
+
+    if (event.key === "End") {
+        showSlide(slides.length - 1);
+    }
+});
+
+showSlide(0);
+</script>
+
+</body>
+</html>

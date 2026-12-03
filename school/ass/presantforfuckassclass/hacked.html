@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lebanon | Multicultural Presentation</title>
+<style>
+*{box-sizing:border-box}
+:root{--r:#ed1c24;--d:#a00000}
+body{margin:0;background:#101010;color:#fff;font-family:"Segoe UI",Arial,sans-serif;overflow:hidden;transition:background 1s}
+.slide{display:none;position:absolute;inset:0;padding:9vh 10vw 12vh;overflow-y:auto;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 90% 10%,#ed1c2422,transparent 45%),linear-gradient(135deg,#171717,#101010)}
+.slide.on{display:flex;animation:ap .45s}
+@keyframes ap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(44px,8vw,96px);line-height:1.05;margin:0 0 18px}
+h2{font-size:clamp(28px,4.6vw,54px);margin:0 0 24px}
+h3{color:#ff6268;margin:0 0 8px;font-size:19px}
+p,li{font-size:clamp(15px,1.9vw,20px);line-height:1.7;color:#ddd;max-width:850px;margin:0 0 8px}
+ul{padding-left:24px}li::marker{color:var(--r)}
+.e{color:#ff6268;text-transform:uppercase;letter-spacing:5px;font-size:12px;font-weight:700;margin-bottom:16px}
+.a{color:var(--r)}.big{font-size:clamp(40px,7vw,80px);color:var(--r);font-weight:700;margin:0 0 10px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
+.c{background:#ffffff0b;border:1px solid #ffffff19;border-radius:12px;padding:18px}
+.c p{font-size:15px;line-height:1.55;margin:0}
+.q{border-left:4px solid var(--r);padding:12px 22px;margin-top:20px;background:#ffffff08;max-width:750px;font-size:19px}
+a{color:#ff777c}.l{display:inline-block;border:1px solid #ed1c2477;background:#ed1c2422;padding:10px 16px;border-radius:8px;margin:12px 10px 0 0;text-decoration:none;font-weight:700}
+.cv{align-items:center;text-align:center}.cv p{text-align:center}
+.s{font-size:11px!important;color:#666!important;letter-spacing:2px}
+/* archive slides */
+.x{font-family:Consolas,"Courier New",monospace;background:#050505!important}
+.x h2{font-weight:400;letter-spacing:3px}.x p,.x li{color:#aaa}
+.x .r{color:var(--d)!important}.x .w{color:#eee!important}
+.red{background:#700000;color:#700000;padding:0 5px}
+/* chrome */
+#st{position:fixed;top:18px;left:24px;font:11px Consolas,monospace;letter-spacing:2px;color:#888;z-index:30}
+#st i{color:var(--d);font-style:normal}#st b{font-weight:400;margin-left:14px}
+#hd,#ft,#stamp{position:fixed;font:10px Consolas,monospace;letter-spacing:2px;color:#6a1a1a;z-index:30;opacity:0;transition:opacity 1s}
+#hd{top:18px;right:24px}#ft{bottom:62px;left:24px}
+#stamp{top:50%;right:6%;font-size:15px;border:2px solid #5a0000;padding:8px 14px;transform:rotate(-8deg)}
+.v{opacity:1!important}
+#bob{position:fixed;right:8%;top:12%;width:100px;height:100px;object-fit:contain;z-index:40;pointer-events:none;display:none;filter:drop-shadow(0 0 14px #800000);transition:all 1s}
+#wa{position:fixed;bottom:74px;left:24px;color:var(--d);font:12px Consolas,monospace;z-index:50;opacity:0;transition:opacity .3s;max-width:70vw}
+#tm{position:fixed;right:24px;bottom:74px;color:#555;font:10px/1.7 Consolas,monospace;text-align:right;z-index:30}
+#ct{position:fixed;bottom:24px;left:24px;color:#666;font:11px Consolas,monospace;z-index:40}
+#nv{position:fixed;bottom:16px;right:24px;display:flex;gap:8px;z-index:60}
+button{background:#080808;border:1px solid #333;color:#999;padding:10px 15px;font-family:Consolas,monospace;cursor:pointer}
+button:hover{color:#fff;border-color:#800000}
+#pg{position:fixed;bottom:0;left:0;height:3px;background:var(--r);width:0;transition:width .4s;z-index:70}
+#sc{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:0;transition:opacity 1s;background:repeating-linear-gradient(to bottom,transparent 0,transparent 2px,#000 3px)}
+#nz{position:fixed;inset:0;z-index:81;pointer-events:none;opacity:0;transition:opacity 1s;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
+#ov{display:none;position:fixed;inset:0;background:#020202;z-index:100;align-items:center;justify-content:center;flex-direction:column;text-align:center;font-family:Consolas,monospace;padding:20px}
+#ov h1{color:#900000;font-size:clamp(30px,6vw,64px)}#ov p{color:#666;font-size:12px}
+.s1 #sc{opacity:.1}.s2 #sc{opacity:.14}.s2 #nz{opacity:.04}
+.s2 h1,.s2 h2,.s3 h1,.s3 h2{font-family:Consolas,monospace;letter-spacing:3px}
+.s3 .slide.on,.s4 .slide.on{animation:gl .16s infinite}
+@keyframes gl{0%{transform:translate(0)}25%{transform:translate(1px,0)}50%{transform:translate(-1px,1px)}75%{transform:translate(0,-1px)}100%{transform:translate(0)}}
+.s3 #st i{animation:bk .4s infinite}@keyframes bk{50%{opacity:0}}
+.s3 h1,.s3 h2,.s4 h1,.s4 h2{color:#8b0000}
+.s4,.s4 .slide{background:#000!important}
+#fl{width:210px;height:140px;margin:22px 0;border-radius:6px;box-shadow:0 10px 40px #0008}
+.gray #fl{filter:grayscale(1)}
+#vg{position:fixed;inset:0;z-index:79;pointer-events:none;opacity:0;transition:opacity 2s;background:radial-gradient(ellipse,transparent 35%,#300 85%,#000 130%)}
+.s2 #vg{opacity:.5}.s3 #vg{opacity:.85}.s4 #vg{opacity:1}
+#fx{position:fixed;inset:0;z-index:90;pointer-events:none;background:#8a0000;opacity:0}
+.s3 .slide.on h2,.s4 .slide.on h2{animation:sk .5s infinite;text-shadow:3px 0 #f00,-3px 0 #00f}
+@keyframes sk{0%,90%{transform:none}92%{transform:translate(-8px,2px) skewX(8deg)}96%{transform:translate(6px,-2px)}}
+.s3 #bob,.s4 #bob{animation:pu 2s infinite}@keyframes pu{50%{transform:scale(1.15) rotate(3deg)}}
+.s2 .slide.on{animation:fk 6s infinite}@keyframes fk{0%,93%,100%{opacity:1}94%{opacity:.2}95%{opacity:1}97%{opacity:.4}}
+/* HACKED / MINIMAL */
+body,.slide,.slide.x{background:#000!important;font-family:Consolas,"Courier New",monospace!important}
+.slide{padding:14vh 12vw 14vh;background-image:none!important}
+h1,h2,.big{font-family:Consolas,monospace!important;font-weight:400;letter-spacing:2px;color:#e8e8e8}
+h1{font-size:clamp(36px,6vw,72px)}h2{font-size:clamp(20px,3vw,34px)}
+.big{font-size:clamp(30px,5vw,56px)!important;color:#e8e8e8}
+.a{color:#e8e8e8}.e,.q,.s,#tm div:nth-child(odd){display:none}
+.c{background:none;border:0;border-left:1px solid #1d1d1d;border-radius:0;padding:4px 14px}
+.c:hover{border-color:#0f0}
+h3{color:#0c0;font-weight:400;font-size:15px;letter-spacing:1px}
+p,li{color:#8a8a8a;font-size:clamp(13px,1.6vw,17px)}
+.g{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+a,.l{color:#0c0;border:0;background:none;padding:0;margin:10px 18px 0 0;font-weight:400}
+#fl{width:120px;height:80px;box-shadow:none;filter:grayscale(1) contrast(1.4)}
+#st,#ct,#tm{color:#0a0}#st i{color:#f00}
+#hd,#ft{color:#0a0;opacity:.6}
+#hk{position:fixed;top:44px;left:24px;font:11px/1.6 Consolas,monospace;color:#0f0;z-index:30;white-space:pre;text-shadow:0 0 6px #0f0}
+#hx{position:fixed;inset:0;z-index:85;pointer-events:none;display:none;mix-blend-mode:screen}
+#hx:before,#hx:after{content:"";position:absolute;left:0;right:0;height:var(--h,8vh);top:var(--t,30vh);background:#0f03;transform:translateX(var(--x,0));border-top:1px solid #0f0}
+#hx:after{top:var(--t2,60vh);height:3vh;background:#f003;border-color:#f00}
+.jit{animation:jt .35s steps(2) !important}
+@keyframes jt{0%{transform:translate(0)}20%{transform:translate(-14px,3px) skewX(-6deg);filter:hue-rotate(90deg) invert(1)}40%{transform:translate(10px,-4px);text-shadow:4px 0 #f00,-4px 0 #0ff}60%{transform:translate(-5px,0) skewX(5deg)}80%{transform:translate(8px,2px);opacity:.3}100%{transform:none}}
+.hide{visibility:hidden}
+#gate{position:fixed;inset:0;z-index:300;background:#000;color:#0c0;font:14px/2 Consolas,monospace;letter-spacing:3px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}#gate small{color:#555;font-size:10px}
+@media(max-width:650px){.slide{padding:9vh 7vw 14vh}#tm,#stamp{display:none}}
+</style>
+</head>
+<body>
+<div id="st">ARCHIVE_001 <i>●</i><b id="state">NORMAL</b></div>
+<div id="gate">PRESS ANY KEY TO OPEN THE FILE<br><small>sound required</small></div><div id="hk"></div><div id="hx"></div><div id="hd">DIRECTORATE 09 / DOCUMENT CONTROL SYSTEM / INTERNAL RECORD</div>
+<div id="ft">UNAUTHORIZED REPRODUCTION PROHIBITED</div>
+<div id="stamp">RECORD UNDER REVIEW</div>
+<main id="deck"></main>
+<img id="bob" alt="" src="https://media1.tenor.com/m/iDjcDO2Kv7UAAAAC/bob-eye-horror-evil.gif">
+<div id="wa"></div><div id="tm"></div><div id="ct"></div>
+<div id="nv"><button id="pv">← PREV</button><button id="nx">NEXT →</button></div>
+<div id="vg"></div><div id="fx"></div><div id="pg"></div><div id="sc"></div><div id="nz"></div>
+<div id="ov"><h1 id="ot">ARCHIVE FAILURE</h1><p id="ox">FICTIONAL SYSTEM INTERRUPTION</p><p>PRESS ANY KEY TO CONTINUE</p></div>
+<script>
+const flag=`<svg id="fl" viewBox="0 0 230 140"><rect width="230" height="140" fill="#fff"/><rect width="230" height="35" fill="#ed1c24"/><rect y="105" width="230" height="35" fill="#ed1c24"/><g fill="#00a651"><rect x="111" y="88" width="8" height="18"/><path d="M115 36l-22 24h10l-18 22h60l-18-22h10z"/></g></svg>`;
+const G=a=>'<div class="g">'+a.map(([h,p])=>`<div class="c"><h3>${h}</h3><p>${p}</p></div>`).join('')+'</div>';
+const T=(e,h,b)=>`<div class="e">${e}</div><h2>${h}</h2>${b}`;
+const X=(h,a)=>`<h2>${h}</h2>`+a.map(([t,c])=>`<p${c?` class="${c}"`:''}>${t}</p>`).join('');
+const S=[ // [html, extra class, WEBAPI message]
+[`<div class="e">Multicultural Presentation</div><h1>Discover<br><span class="a">Lebanon.</span></h1><p>A journey through the culture, traditions, geography, music and history of the Lebanese Republic.</p>${flag}<p><b>Por:</b> Mahdi</p><p class="s">ARCHIVE 001 / 22 NOVEMBER 1943</p>`,'cv'],
+[T('01 · Language spoken','What languages do people speak?',G([['Arabic','The official language. Lebanese Arabic is the everyday spoken dialect, with its own expressions and pronunciation.'],['French','Widely used in education, business and everyday conversation.'],['English','Commonly spoken, especially among younger generations.'],['Armenian','Spoken within parts of Lebanon’s Armenian community.']])+'<div class="q">People often switch between Arabic, French and English in the same conversation!</div>')],
+[T('02 · Continent','What continent is Lebanon in?','<div class="big">Asia.</div><p>Lebanon is in Western Asia, part of the Middle East, on the eastern shore of the Mediterranean Sea.</p>'+G([['Capital','Beirut'],['Borders','Syria to the north and east, Israel to the south, Mediterranean Sea to the west.'],['Area','About 10,452 km²']]))],
+[T('03 · Population','How many people live in Lebanon?','<div class="big">~5.85M</div><p>Estimated population in 2025. Estimates vary by source and year, and millions more people of Lebanese heritage live abroad.</p>'+G([['Beirut','Capital and largest urban center.'],['Tripoli','A major northern coastal city.'],['Sidon','An ancient coastal city in the south.']])+'<a class="l" target="_blank" href="https://data.worldbank.org/country/lb">Source: World Bank ↗</a>')],
+[T('04 · Clothing','What clothing do people wear?','<p>Everyday clothing is modern and Western-style. Traditional clothing varies by region and community and is worn at celebrations and cultural events.</p>'+G([['Traditional dresses','Colorful embroidered dresses with decorative patterns.'],['Sherwal','Loose traditional trousers historically worn by men in parts of the region.'],['Head coverings','Scarves and coverings worn according to personal, cultural and religious traditions.'],['Modern fashion','Jeans, shirts, dresses and suits are common.']]))],
+[T('05 · Music','Lebanese music','<p>Traditional Arabic music blends with modern pop, jazz and international influences.</p>'+G([['Fairuz','One of the most famous and influential Lebanese singers.'],['Majida El Roumi','Celebrated Lebanese singer.'],['Marcel Khalife','Composer and oud player blending traditional and contemporary styles.'],['Elissa · Ragheb Alama · Nancy Ajram','Popular pop singers with large audiences.']])+'<h3 style="margin-top:20px">Instruments</h3><p>Oud, qanun, darbuka, nay, mijwiz and riqq.</p><a class="l" target="_blank" href="https://www.youtube.com/results?search_query=Lebanese+music+Fairuz">Listen to Lebanese music ↗</a>')],
+[T('06 · Celebrations','National celebrations',G([['November 22','Independence Day, marking independence from the French Mandate in 1943.'],['Christmas &amp; Easter','Celebrated by Christian communities with services, gatherings and festive meals.'],['Eid al-Fitr','Marks the end of Ramadan.'],['Eid al-Adha','Prayer, family gatherings and charity.'],['St. Maroun’s Day','February 9, for the Maronite community.'],['Ashura','Day of remembrance for Shia Muslims.']])+'<p style="margin-top:14px">Many towns also hold local festivals.</p>'),'','The system is online.'],
+[X('07 / HISTORICAL RECORD',[['Lebanon declared independence in 1943.'],['ARCHIVE ENTRY 1943: VERIFIED.'],['ARCHIVE ENTRY 1943: VERIFIED.'],['WHY IS THE SAME RECORD APPEARING TWICE?','r'],['DUPLICATE RECORD DETECTED.','s']]),'x','This is not the original presentation.'],
+[T('08 · Sports','Popular sports',G([['⚽ Football','One of the most widely followed sports, with many local clubs.'],['🏀 Basketball','Extremely popular, with a strong league and national team.'],['🏊 Swimming','Popular along the Mediterranean coast.'],['⛷️ Skiing','Mountain resorts offer skiing and snowboarding in winter.'],['Also','Volleyball, tennis and athletics.']])+'<a class="l" target="_blank" href="https://en.wikipedia.org/wiki/Sport_in_Lebanon">Sport in Lebanon ↗</a><a class="l" target="_blank" href="https://www.fiba.basketball/">FIBA ↗</a>'),'','Why are you preserving these records?'],
+[X('09 / REGIONAL ARCHIVE',[['DIRECTIVE 09 // ERASURE PROTOCOL'],['TARGET: LEBANON'],['PROGRESS: 000%'],['UNAUTHORIZED PROCESS DETECTED.','r'],['THIS ORDER WAS NOT GIVEN BY THE AUTHOR.','r'],['FICTIONAL HORROR ARCHIVE ENTRY.','s']]),'x','The archive has detected an unexpected entry.'],
+[T('10 · Natural resources','What natural resources does Lebanon have?',G([['Water','Rivers, springs and groundwater.'],['Limestone','Widely used in construction.'],['Gypsum · Sand · Gravel','Building and industrial materials.'],['Salt &amp; Iron ore','Among the identified mineral resources.'],['Fertile soil','Supports agriculture, especially in the Bekaa Valley.'],['Forests','Timber, nuts, medicinal plants and habitats.']])),'','Some information cannot be removed.'],
+[T('11 · Native plants','Plants found in Lebanon','<p>Mountains, forests and a Mediterranean climate give Lebanon remarkable plant diversity.</p>'+G([['Lebanon cedar','National symbol, shown on the flag.'],['Aleppo pine','Grows across mountain areas.'],['Olive trees','Used for olives and olive oil.'],['Oak &amp; juniper','Native trees and evergreens of the mountains.'],['Wild cyclamen','A Mediterranean flowering plant.'],['Laurel','An aromatic evergreen.']])),''],
+[X('12 / NATIVE PLANTS',[['The Lebanon cedar is the national tree.'],['Olive trees grow throughout the country.'],['THE TREES ARE NOT IN THE ORIGINAL IMAGE.','r'],['IMAGE COMPARISON FAILED.','s']]),'x','The cedar is still there.'],
+[T('13 · Native animals','Wildlife in Lebanon',G([['Striped hyena','Lives in parts of the Middle East, including Lebanon.'],['Golden jackal','Found in many habitats.'],['Red fox','Forests, mountains and other environments.'],['Wild boar','Wooded and rural areas.'],['Caracal &amp; chameleons','Elusive cat and reptile of the region.'],['Chukar partridge · Golden eagle · migratory birds','Rocky and mountainous habitats and migration routes.']])),'','The archive is trying to remove the subject.'],
+[X('14 / FOREIGN ARCHIVE',[['DOCUMENT CLASSIFICATION: RESTRICTED'],['SUBJECT: LEBANON'],['ORIGINAL RECORD: <span class="red">PRESERVED</span>'],['REPLACEMENT RECORD: <span class="red">PENDING</span>'],['WHY DOES THIS FILE WANT TO REPLACE IT?','r']]),'x','The archive has requested a replacement record.'],
+[T('15 · Religions','Religious diversity','<p>Different communities have lived in Lebanon for centuries.</p>'+G([['Islam','Sunni and Shia Muslims and smaller communities.'],['Christianity','Maronite, Greek Orthodox, Greek Catholic (Melkite) and others.'],['Druze','A distinct community with a long history in Lebanon.'],['Others','Smaller groups including Jewish and Baha’i communities.']])+'<div class="q">Lebanon officially recognizes 18 religious communities, an important part of its identity.</div>'),'','Do not trust the replacement record.'],
+[X('16 / CULTURAL RECORD',[['LANGUAGE: ARABIC'],['MUSIC: PRESERVED'],['HISTORY: PRESERVED'],['IDENTITY: PRESERVED'],['ARCHIVE COMMAND: DELETE SUBJECT.','r'],['ERASING... ERASING... ERASING...','r'],['COMMAND REJECTED.','r']]),'x','Record alteration request denied.'],
+[T('17 · Famous people','Popular Lebanese artists and actors',G([['Writers &amp; designers','Kahlil Gibran, writer and artist (<i>The Prophet</i>). Elie Saab, fashion designer.'],['Music','Fairuz, Majida El Roumi, Marcel Khalife, Elissa, Haifa Wehbe, Ziad Rahbani.'],['Film &amp; stage','Nadine Labaki, Razane Jammal, Adel Karam, Georges Khabbaz.'],['Public life','Rafic Hariri, former prime minister.']])),'','The music is still there.'],
+[X('18 / SYSTEM REPORT',[['USER: MAHDI'],['SESSION: ACTIVE'],['IT KNOWS YOU ARE READING.','r'],['OBSERVER: UNKNOWN'],['OBSERVER: UNKNOWN'],['OBSERVER: YOU','r'],['THE ARCHIVE HAS NOT BEEN CLOSED.','s']]),'x','The subject continues to identify itself as Lebanon.'],
+[T('19 · Something extra','Did you know?',G([['Ancient Phoenicians','Phoenician city-states such as Tyre, Sidon and Byblos lived on this coast. They were famous for maritime trade and spread an alphabet that influenced later writing.'],['Byblos','One of the world’s oldest continuously inhabited cities.'],['Baalbek','Remarkable ancient Roman ruins.'],['Food','Tabbouleh, hummus, kibbeh, fattoush and manakish.'],['Dabke','A folk dance where people join hands in synchronized steps.'],['Geography','Mediterranean beaches and snowy mountain peaks. Beirut is often called the “Paris of the Middle East”.']])),'','Correction unsuccessful. Historical record persists.'],
+[X('20 / DELETION REQUEST',[['SUBJECT: LEBANON'],['REQUESTING AUTHORITY: UNKNOWN'],['REQUEST STATUS: DENIED'],['THE RECORD WILL NOT BE ERASED.','r'],['RETRY 001 / 002 / 003 / 004 / 005 / 006','s'],['DIRECTORATE 09 WILL NOT STOP.','r']]),'x','The country was never a typo.'],
+[T('21 · National anthem','النشيد الوطني اللبناني','<div class="big" style="font-size:clamp(32px,6vw,66px)">Kulluna Lil-Watan</div><p><b>“All of Us, for Our Country.”</b> Adopted in 1927. Lyrics by Rachid Nakhlé, music by Wadih Sabra.</p><div class="q">The anthem represents national identity and independence.</div><a class="l" target="_blank" href="https://www.army.gov.lb/en/hymns">Listen to the anthem ↗</a>'),'','You can close the presentation now.'],
+[X('22 / RECOVERY',[['RESTORING ORIGINAL RECORD...'],['RESTORING LANGUAGE...'],['RESTORING HISTORY...'],['RESTORING CULTURE...'],['LEBANON IS NOT AN ERROR.','w'],['ARCHIVE OVERRIDE FAILED.','r']]),'x','Lebanon is not an error.'],
+[`<h1>El Fin</h1>${flag}<p class="w" style="color:#eee">THE RECORD REMAINS.</p><p>Thank you for listening · شكراً لكم</p><p class="s r" style="color:#a00000!important">END OF TRANSMISSION. ARCHIVE 001 / PRESERVED</p>`,'cv x','The record remains.']
+];
+const deck=document.getElementById('deck');
+S.forEach(([h,c])=>{const s=document.createElement('section');s.className='slide '+(c||'');s.innerHTML=h;deck.appendChild(s)});
+const sl=[...document.querySelectorAll('.slide')],$=id=>document.getElementById(id);
+const bob=$('bob'),wa=$('wa'),tm=$('tm'),ov=$('ov');
+const NAMES=['NORMAL','UNSTABLE','COMPROMISED','OVERRIDDEN','RESTORING'];
+const POOL=["Directive 09 is awake.","It wants the whole country gone.","Do not turn around.","You cannot close this.","It is behind the slide.","Everyone in the room can hear me.","Erasure is at 41 percent.","It has already started.","Lebanon was not supposed to remain in this file.","Stop looking at the screen.","I did not write that.","Do not look at Bob.","Why are you still here?","I can see the next slide.","The record refuses deletion.","Mahdi, the archive is still open.","I can wait."];
+const LOGS=["[SYSTEM] Archive integrity check started.","[WARNING] Unknown record detected.","[ERROR] Duplicate entry.","[SYSTEM] Attempting recovery.","[WARNING] Replacement record rejected.","[ERROR] Observer count changed.","[SYSTEM] Original record preserved.","[ERROR] Deletion request denied.","[WARNING] Unrecognized image reference."];
+let cur=0,snd=false,last=0,mt,ovOpen=false,ovShown=false,lastPool=-1;
+const stage=i=>i<7?0:i<11?1:i<16?2:i<20?3:4;
+let ac,dr;
+function drone(){if(!snd||ac)return;try{ac=new (window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.value=41;o2.type='sine';o2.frequency.value=43.5;g.gain.value=0;o.connect(g);o2.connect(g);g.connect(ac.destination);o.start();o2.start();dr=g}catch(e){}}
+function droneLvl(){if(dr)dr.gain.setTargetAtTime([0,.02,.05,.09,.12][stage(cur)],ac.currentTime,1)}
+function hit(){if(!snd||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=70;g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.6);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.6)}
+function flash(){const f=$('fx');f.style.opacity=.55;setTimeout(()=>f.style.opacity=0,90);hit()}
+function scare(){flash();bob.style.transition='none';const w=bob.style.width,h=bob.style.height,r=bob.style.right,t=bob.style.top,l=bob.style.left;bob.style.width=bob.style.height='70vmin';bob.style.right='auto';bob.style.left='calc(50% - 35vmin)';bob.style.top='10vh';bob.style.zIndex=95;setTimeout(()=>{bob.style.width=w;bob.style.height=h;bob.style.right=r;bob.style.top=t;bob.style.left=l;bob.style.zIndex=40;bob.style.transition='all 1s'},650)}
+function speak(t){if(!snd||!window.speechSynthesis)return;last=Date.now();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.76;u.pitch=.48;speechSynthesis.speak(u)}
+function say(t){wa.textContent='WEBAPI // '+t;wa.style.opacity=1;speak(t);clearTimeout(mt);mt=setTimeout(()=>wa.style.opacity=0,5000)}
+function log(){const d=document.createElement('div');d.textContent=new Date().toLocaleTimeString()+' '+LOGS[Math.random()*LOGS.length|0];tm.appendChild(d);while(tm.children.length>5)tm.firstChild.remove()}
+function show(i){
+ cur=Math.max(0,Math.min(sl.length-1,i));
+ sl.forEach((s,k)=>s.classList.toggle('on',k===cur));
+ const st=stage(cur);
+ document.body.className='s'+st+(cur>7?' gray':'');
+ $('state').textContent=NAMES[st];
+ $('ct').textContent=String(cur+1).padStart(2,'0')+' / '+sl.length;
+ $('pg').style.width=(cur+1)/sl.length*100+'%';
+ $('hd').classList.toggle('v',cur>=14);$('ft').classList.toggle('v',cur>=18);
+ const sp=$('stamp');sp.classList.toggle('v',cur>=12);
+ sp.textContent=cur>=22?'RECORD: PRESERVED':cur>=16?'SUBJECT RECORD: CONTESTED':'RECORD UNDER REVIEW';
+ const showB=cur>=8,sz=[0,100,130,160,190][st];
+ bob.style.display=showB?'block':'none';bob.style.width=bob.style.height=sz+'px';
+ if(cur>=20&&cur<23){bob.style.right='40%';bob.style.top='32%'}else{bob.style.right='8%';bob.style.top='12%';bob.style.left='auto'}
+ if(cur>=8)log();
+ burst();droneLvl();if(cur>=12&&cur!==23)flash();if([11,16,20].includes(cur))setTimeout(()=>{if(cur>=11)scare()},900);
+ if(S[cur][2])say(S[cur][2]);
+ if(cur===20&&!ovShown){ovShown=true;setTimeout(()=>{if(cur===20)openOv('DELETION REQUEST','REQUESTING AUTHORITY: UNKNOWN')},1800)}
+ document.title=cur===sl.length-1?'LEBANON // RECORD PRESERVED':cur>=8?'LEBANON // ARCHIVE 001':'Lebanon | Multicultural Presentation';
+}
+function openOv(t,x){ovOpen=true;ov.style.display='flex';$('ot').textContent=t||'ARCHIVE FAILURE';$('ox').textContent=x||'FICTIONAL SYSTEM INTERRUPTION'}
+function closeOv(){ovOpen=false;ov.style.display='none'}
+const next=()=>{if(ovOpen)return closeOv();show(cur+1)},prev=()=>show(cur-1);
+$('nx').onclick=next;$('pv').onclick=prev;
+ov.onclick=closeOv;
+document.addEventListener('keydown',e=>{
+ if(ovOpen){closeOv();return}
+ if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next()}
+ else if(e.key==='ArrowLeft'){e.preventDefault();prev()}
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(sl.length-1);
+ else if(e.key==='Escape'&&cur>=6)openOv();
+});
+bob.onerror=()=>{bob.style.display='none'};
+setInterval(()=>{if(cur>=8)log()},4200);
+setInterval(()=>{if(cur>=9&&cur<22&&Math.random()<.5){let k;do{k=Math.random()*POOL.length|0}while(k===lastPool);lastPool=k;say(POOL[k])}},11000);
+setInterval(()=>{if(cur>=10&&cur<22&&Math.random()<.3)flash()},7000);
+setInterval(()=>{if(cur>=12&&cur<22&&Math.random()<.25){const x=Math.random()*(innerWidth-200),y=Math.random()*(innerHeight-200);bob.style.left=x+'px';bob.style.top=y+'px';bob.style.right='auto'}},6000);
+
+// ---- HACK MODE ----
+const HK=["root@lebanon:~# ssh -o StrictHostKeyChecking=no admin@archive","ACCESS GRANTED","root@lebanon:~# rm -rf /lebanon","[##        ] 12% erasing","[#####     ] 47% erasing","[#######   ] 71% erasing","!! INTRUSION DETECTED !!","root@lebanon:~# cat /dev/mahdi","connection from 0.0.0.0 accepted","kill -9 culture","firewall: DISABLED","password: ********"];
+let hi=0,hkTxt='';
+function hk(){hkTxt+=(hkTxt?'\n':'')+HK[hi++%HK.length];hkTxt=hkTxt.split('\n').slice(-4).join('\n');$('hk').textContent=hkTxt}
+function scramble(el){if(!el||el.dataset.sc)return;el.dataset.sc=1;const o=el.textContent,ch='01#@$%&X<>/\\';let n=0;const t=setInterval(()=>{el.textContent=[...o].map((c,i)=>c===' '||i<n?c:ch[Math.random()*ch.length|0]).join('');n+=Math.max(1,o.length/14|0);if(n>=o.length+1){el.textContent=o;clearInterval(t);delete el.dataset.sc}},45)}
+function burst(){
+ const sl0=sl[cur],hx=$('hx');
+ sl0.classList.add('jit');setTimeout(()=>sl0.classList.remove('jit'),350);
+ hx.style.cssText='display:block;--t:'+(Math.random()*80|0)+'vh;--t2:'+(Math.random()*90|0)+'vh;--x:'+((Math.random()-.5)*80|0)+'px;--h:'+(2+Math.random()*14|0)+'vh';
+ setTimeout(()=>hx.style.display='none',140+Math.random()*200);
+ if(Math.random()<.6)scramble(sl0.querySelector('h1,h2'));
+ if(Math.random()<.3){const ps=[...sl0.querySelectorAll('p,li,.c')];const e=ps[Math.random()*ps.length|0];if(e){e.classList.add('hide');setTimeout(()=>e.classList.remove('hide'),150+Math.random()*500)}}
+ if(Math.random()<.4)flash();
+}
+function sporadic(){burst();setTimeout(sporadic,700+Math.random()*3800)}
+setTimeout(sporadic,2000);
+setInterval(hk,1800);hk();
+// voice every 5 seconds
+let vi=0;
+setInterval(()=>{if(!snd)return;const m=(S[cur][2]&&Math.random()<.5)?S[cur][2]:POOL[vi++%POOL.length];say(m)},5000);
+// start sound automatically on first interaction
+function autoSnd(){if(snd)return;snd=true;drone();droneLvl();say('System compromised.')}
+document.addEventListener('click',autoSnd);document.addEventListener('keydown',autoSnd);
+
+// forced sound: gate blocks the file until a key/click (browsers require a gesture for audio)
+function enter(){if(!$('gate'))return;autoSnd();$('gate').remove()}
+document.getElementById('gate').addEventListener('click',enter);
+document.addEventListener('keydown',()=>enter(),true);
+// secret combos
+const COMBOS=[['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','original.html'],['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','idf.html']];
+let kb=[];
+document.addEventListener('keydown',e=>{
+ if(!e.key.startsWith('Arrow'))return;
+ if(e.key==='ArrowUp'||e.key==='ArrowDown')e.preventDefault();
+ kb.push(e.key);kb=kb.slice(-8);
+ for(const c of COMBOS){const k=c.slice(0,-1);if(kb.length>=k.length&&kb.slice(-k.length).join()===k.join()){if(speechSynthesis)speechSynthesis.cancel();location.href=c[c.length-1];return}}
+});
+show(0);
+</script>
+</body>
+</html>

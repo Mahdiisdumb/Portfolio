@@ -13,16 +13,10 @@
       "manifest": "./report-cards/index.json"
     },
     {
-      "name": "Worksheets",
-      "description": "Worksheets and practice material.",
+      "name": "Classes i hate",
+      "description": "simple.",
       "type": "directory",
-      "manifest": "./worksheets/index.json"
-    },
-    {
-      "name": "Study Notes",
-      "description": "Notes and revision material.",
-      "type": "directory",
-      "manifest": "./study-notes/index.json"
+      "manifest": "./ass/index.json"
     }
   ]
 }
