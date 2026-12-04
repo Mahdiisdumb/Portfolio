@@ -44,34 +44,11 @@ video {
 <div>
     <p>DIRECTIVE 09 // RESTRICTED FILE</p>
 
-    <p class="r">[redacted] is an idf soldier</p>
+    <p class="r">[redacted]</p>
 
     <p>[REDACTED]</p>
 
     <a href="hacked.html">return to archive</a>
 </div>
-
-<script>
-const video = document.getElementById("video");
-
-video.playbackRate = 1.75;
-
-window.addEventListener("load", () => {
-    video.playbackRate = 1.75;
-
-    video.play().catch(() => {});
-
-    document.documentElement.requestFullscreen().catch(() => {
-        document.addEventListener("click", () => {
-            document.documentElement.requestFullscreen().catch(() => {});
-        }, { once: true });
-    });
-});
-
-video.addEventListener("loadedmetadata", () => {
-    video.playbackRate = 1.75;
-});
-</script>
-
 </body>
 </html>
